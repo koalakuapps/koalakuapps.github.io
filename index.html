@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&icon_names=add,all_inclusive,chat,check_circle,dark_mode,info,lock,mail,policy,print,restore,shopping_bag,tablet_android,wifi_off&display=block" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://koalakuapps.github.io/#org","name":"Koalaku Apps","url":"https://koalakuapps.github.io/","logo":"https://koalakuapps.github.io/img/ikon-koalaku.webp","email":"koalakuapps@gmail.com"},
+{"@type":"Organization","@id":"https://koalakuapps.github.io/#org","name":"Koalaku Apps","url":"https://koalakuapps.github.io/","logo":"https://koalakuapps.github.io/img/ikon-koalaku.webp","email":"koalakuapps@gmail.com","telephone":"+62-812-4985-7268"},
 {"@type":"ItemList","name":"Aplikasi Koalaku Apps","itemListElement":[
 {"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"Koalaku POS","url":"https://koalakuapps.github.io/koalaku-pos/","applicationCategory":"BusinessApplication","operatingSystem":"Android 8.0 ke atas","description":"Aplikasi kasir offline untuk usaha makanan dan minuman.","offers":{"@type":"Offer","price":"79000","priceCurrency":"IDR"},"publisher":{"@id":"https://koalakuapps.github.io/#org"}}},
 {"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"Lipatin","url":"https://koalakuapps.github.io/#lipatin","applicationCategory":"BusinessApplication","operatingSystem":"Android 8.0 ke atas","description":"Aplikasi kasir laundry offline.","offers":{"@type":"Offer","price":"79000","priceCurrency":"IDR"},"publisher":{"@id":"https://koalakuapps.github.io/#org"}}},
@@ -110,6 +110,10 @@ p{margin:0}
 .deal dd{color:var(--muted)}
 .deal dd b{color:var(--ink)}
 .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.ask{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:10px;font-weight:600;color:var(--green);text-underline-offset:3px}
+.ask .ms{font-size:20px}
+.btn.wa{background:var(--green);color:var(--bg)}
+.btn.wa:hover{filter:brightness(1.08)}
 .soon{display:flex;gap:10px;align-items:flex-start;margin-top:24px;padding:16px 18px;border-radius:var(--r-md);background:var(--card);
   box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font-size:var(--fs-s)}
 .soon .ms{color:var(--green)}
@@ -186,7 +190,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
   .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:12px;align-items:center;justify-content:space-between;
     padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--top);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
   .dock b{font-size:18px;white-space:nowrap}.dock small{display:block;color:var(--muted);font-size:14px}
-  .dock .btn{min-height:46px;padding:0 20px}
+  .dock .btn{min-height:46px;padding:0 18px;flex:1}
 }
 @media (max-width:420px){.top .btn span.t{display:none}.nav a.opt{display:none}.facts{flex-direction:column;align-items:center;gap:8px}.acts .btn{width:100%}}
 </style>
@@ -243,6 +247,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
         <a class="btn buy" data-beli="pos" href="#cara-beli"><span class="ms" aria-hidden="true">shopping_bag</span>Beli di Shopee</a>
         <a class="btn line" href="koalaku-pos/">Lihat semua fitur</a>
       </div>
+      <a class="ask" href="https://wa.me/6281249857268?text=Halo%20Koalaku%20Apps%2C%20saya%20mau%20tanya%20soal%20Koalaku%20POS." target="_blank" rel="noopener"><span class="ms" aria-hidden="true">chat</span>Tanya soal Koalaku POS lewat WhatsApp</a>
     </div>
     <div class="tab"><img src="img/layar-pos.webp" alt="Layar Kasir Koalaku POS di tablet: daftar menu di kiri, pesanan dan total di kanan" width="1400" height="875" loading="lazy"></div>
   </div>
@@ -266,6 +271,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
       <div class="acts">
         <a class="btn buy" data-beli="lipatin" href="#cara-beli"><span class="ms" aria-hidden="true">shopping_bag</span>Beli Pro di Shopee</a>
       </div>
+      <a class="ask" href="https://wa.me/6281249857268?text=Halo%20Koalaku%20Apps%2C%20saya%20mau%20tanya%20soal%20Lipatin." target="_blank" rel="noopener"><span class="ms" aria-hidden="true">chat</span>Tanya soal Lipatin lewat WhatsApp</a>
     </div>
     <div class="tab"><img src="img/layar-lipatin.webp" alt="Beranda Lipatin di tablet: daftar cucian per status dan ringkasan hari ini" width="1400" height="875" loading="lazy"></div>
   </div>
@@ -289,6 +295,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
       <div class="acts">
         <a class="btn buy" data-beli="kilapin" href="#cara-beli"><span class="ms" aria-hidden="true">shopping_bag</span>Beli Pro di Shopee</a>
       </div>
+      <a class="ask" href="https://wa.me/6281249857268?text=Halo%20Koalaku%20Apps%2C%20saya%20mau%20tanya%20soal%20Kilapin." target="_blank" rel="noopener"><span class="ms" aria-hidden="true">chat</span>Tanya soal Kilapin lewat WhatsApp</a>
     </div>
     <div class="tab"><img src="img/layar-kilapin.webp" alt="Beranda Kilapin di tablet: antrean kendaraan per status dan ringkasan hari ini" width="1400" height="875" loading="lazy"></div>
   </div>
@@ -312,6 +319,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
       <div class="acts">
         <a class="btn buy" data-beli="trimzo" href="#cara-beli"><span class="ms" aria-hidden="true">shopping_bag</span>Beli Pro di Shopee</a>
       </div>
+      <a class="ask" href="https://wa.me/6281249857268?text=Halo%20Koalaku%20Apps%2C%20saya%20mau%20tanya%20soal%20Trimzo." target="_blank" rel="noopener"><span class="ms" aria-hidden="true">chat</span>Tanya soal Trimzo lewat WhatsApp</a>
     </div>
     <div class="tab"><img src="img/layar-trimzo.webp" alt="Beranda Trimzo di tablet: antrean pelanggan per kapster dan ringkasan hari ini" width="1400" height="875" loading="lazy"></div>
   </div>
@@ -333,6 +341,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
         <dt>Pro</dt><dd><b>Rp 49.000</b> sekali beli di dalam aplikasi</dd>
       </dl>
       <p class="soon"><span class="ms" aria-hidden="true">info</span><span><b>Segera di Google Play.</b> Kantongi hanya tersedia di Google Play. Tautannya akan ditambahkan di halaman ini.</span></p>
+      <a class="ask" href="https://wa.me/6281249857268?text=Halo%20Koalaku%20Apps%2C%20saya%20mau%20tanya%20soal%20Kantongi." target="_blank" rel="noopener"><span class="ms" aria-hidden="true">chat</span>Tanya soal Kantongi lewat WhatsApp</a>
     </div>
     <div class="phone"><img src="img/layar-kantongi.webp" alt="Beranda Kantongi di HP: saldo, pengeluaran bulan ini, dan kantong anggaran" width="640" height="1422" loading="lazy"></div>
   </div>
@@ -359,7 +368,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
     <div>
       <h2>Cara beli</h2>
       <p class="sub">Koalaku POS, Lipatin, Kilapin, dan Trimzo dijual di toko Shopee kami. Kantongi hanya di Google Play.</p>
-      <div class="acts"><a class="btn buy" data-beli="toko" href="#tentang"><span class="ms" aria-hidden="true">shopping_bag</span>Kunjungi toko Shopee</a></div>
+      <div class="acts"><a class="btn buy" data-beli="toko" href="#tentang"><span class="ms" aria-hidden="true">shopping_bag</span>Kunjungi toko Shopee</a><a class="btn line" href="https://wa.me/6281249857268?text=Halo%20Koalaku%20Apps%2C%20saya%20mau%20tanya%20sebelum%20membeli." target="_blank" rel="noopener"><span class="ms" aria-hidden="true">chat</span>Tanya lewat WhatsApp</a></div>
     </div>
     <ol class="steps">
       <li><div><b>Pesan aplikasinya di Shopee</b><span>Cek dulu syarat HP: Android 8.0 ke atas, RAM minimal 2 GB.</span></div></li>
@@ -395,7 +404,8 @@ footer a:hover{color:var(--ink);text-decoration:underline}
     <div class="contact">
       <h3>Kontak resmi</h3>
       <p><span class="ms tile" aria-hidden="true">mail</span><span><b>Email</b><a href="mailto:koalakuapps@gmail.com">koalakuapps@gmail.com</a></span></p>
-      <p><span class="ms tile" aria-hidden="true">chat</span><span><b>Chat toko</b>Lewat fitur chat di toko Shopee kami.</span></p>
+      <p><span class="ms tile" aria-hidden="true">chat</span><span><b>WhatsApp</b><a href="https://wa.me/6281249857268?text=Halo%20Koalaku%20Apps%2C%20saya%20mau%20tanya." target="_blank" rel="noopener">0812-4985-7268</a></span></p>
+      <p><span class="ms tile" aria-hidden="true">shopping_bag</span><span><b>Chat toko</b>Lewat fitur chat di toko Shopee kami.</span></p>
       <p><span class="ms tile" aria-hidden="true">policy</span><span><b>Kebijakan privasi</b><span class="links">
         <a href="https://sites.google.com/view/koalakuapps/koalaku-pos">Koalaku POS</a>
         <a href="https://sites.google.com/view/koalakuapps/lipatin">Lipatin</a>
@@ -420,7 +430,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 </footer>
 
 <div class="dock">
-  <div><b>Sekali bayar</b><small>Tanpa biaya bulanan</small></div>
+  <a class="btn wa" href="https://wa.me/6281249857268?text=Halo%20Koalaku%20Apps%2C%20saya%20mau%20tanya." target="_blank" rel="noopener"><span class="ms" aria-hidden="true">chat</span>WhatsApp</a>
   <a class="btn buy" data-beli="toko" href="#cara-beli"><span class="ms" aria-hidden="true">shopping_bag</span>Toko Shopee</a>
 </div>
 
