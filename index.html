@@ -25,10 +25,10 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://koalakuapps.github.io/#org","name":"Koalaku Apps","url":"https://koalakuapps.github.io/","logo":"https://koalakuapps.github.io/img/ikon-koalaku.webp","email":"koalakuapps@gmail.com","telephone":"+62-812-4985-7268","sameAs":["https://shopee.co.id/shop/540867797"]},
 {"@type":"ItemList","name":"Aplikasi Koalaku Apps","itemListElement":[
-{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"Koalaku POS","url":"https://koalakuapps.github.io/koalaku-pos/","applicationCategory":"BusinessApplication","operatingSystem":"Android 8.0 ke atas","description":"Aplikasi kasir offline untuk usaha makanan dan minuman.","offers":{"@type":"Offer","price":"79000","priceCurrency":"IDR"},"publisher":{"@id":"https://koalakuapps.github.io/#org"}}},
-{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"Lipatin","url":"https://koalakuapps.github.io/lipatin/","applicationCategory":"BusinessApplication","operatingSystem":"Android 8.0 ke atas","description":"Aplikasi kasir laundry offline.","offers":{"@type":"Offer","price":"79000","priceCurrency":"IDR"},"publisher":{"@id":"https://koalakuapps.github.io/#org"}}},
-{"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","name":"Kilapin","url":"https://koalakuapps.github.io/kilapin/","applicationCategory":"BusinessApplication","operatingSystem":"Android 8.0 ke atas","description":"Aplikasi kasir cuci mobil dan motor offline.","offers":{"@type":"Offer","price":"99000","priceCurrency":"IDR"},"publisher":{"@id":"https://koalakuapps.github.io/#org"}}},
-{"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"Trimzo","url":"https://koalakuapps.github.io/trimzo/","applicationCategory":"BusinessApplication","operatingSystem":"Android 8.0 ke atas","description":"Aplikasi kasir barbershop offline.","offers":{"@type":"Offer","price":"79000","priceCurrency":"IDR"},"publisher":{"@id":"https://koalakuapps.github.io/#org"}}},
+{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"Koalaku POS","url":"https://koalakuapps.github.io/koalaku-pos/","applicationCategory":"BusinessApplication","operatingSystem":"Android 8.0 ke atas","description":"Aplikasi kasir offline untuk usaha makanan dan minuman.","offers":{"@type":"Offer","price":"79000","priceCurrency":"IDR","url":"https://shopee.co.id/product/540867797/54920044216/"},"publisher":{"@id":"https://koalakuapps.github.io/#org"}}},
+{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"Lipatin","url":"https://koalakuapps.github.io/lipatin/","applicationCategory":"BusinessApplication","operatingSystem":"Android 8.0 ke atas","description":"Aplikasi kasir laundry offline.","offers":{"@type":"Offer","price":"79000","priceCurrency":"IDR","url":"https://shopee.co.id/product/540867797/54371848935/"},"publisher":{"@id":"https://koalakuapps.github.io/#org"}}},
+{"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","name":"Kilapin","url":"https://koalakuapps.github.io/kilapin/","applicationCategory":"BusinessApplication","operatingSystem":"Android 8.0 ke atas","description":"Aplikasi kasir cuci mobil dan motor offline.","offers":{"@type":"Offer","price":"99000","priceCurrency":"IDR","url":"https://shopee.co.id/product/540867797/54921952561/"},"publisher":{"@id":"https://koalakuapps.github.io/#org"}}},
+{"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"Trimzo","url":"https://koalakuapps.github.io/trimzo/","applicationCategory":"BusinessApplication","operatingSystem":"Android 8.0 ke atas","description":"Aplikasi kasir barbershop offline.","offers":{"@type":"Offer","price":"79000","priceCurrency":"IDR","url":"https://shopee.co.id/product/540867797/51572275037/"},"publisher":{"@id":"https://koalakuapps.github.io/#org"}}},
 {"@type":"ListItem","position":5,"item":{"@type":"SoftwareApplication","name":"Kantongi","url":"https://koalakuapps.github.io/#kantongi","applicationCategory":"FinanceApplication","operatingSystem":"Android 8.0 ke atas","description":"Catatan keuangan pribadi offline, tanpa iklan.","offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"publisher":{"@id":"https://koalakuapps.github.io/#org"}}}
 ]}]}
 </script>
@@ -443,10 +443,10 @@ footer a:hover{color:var(--ink);text-decoration:underline}
   // GANTI: isi link Shopee. Link produk kosong = pakai link toko. Semua kosong = tombol menuju "Cara beli".
   const LINK = {
     toko: "https://shopee.co.id/shop/540867797",
-    pos: "",
-    lipatin: "",
-    kilapin: "",
-    trimzo: ""
+    pos: "https://shopee.co.id/product/540867797/54920044216/",
+    lipatin: "https://shopee.co.id/product/540867797/54371848935/",
+    kilapin: "https://shopee.co.id/product/540867797/54921952561/",
+    trimzo: "https://shopee.co.id/product/540867797/51572275037/"
   };
 
   for (const a of document.querySelectorAll("[data-beli]")) {
