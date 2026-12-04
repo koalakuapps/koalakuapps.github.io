@@ -20,7 +20,7 @@
 <link rel="preload" as="image" href="img/beranda.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&icon_names=add,all_inclusive,badge,bar_chart,chat,check_circle,dark_mode,event_available,event_repeat,format_list_numbered,groups,info,inventory_2,lock,mail,policy,restore,shopping_bag,signal_wifi_off,wifi_off&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&icon_names=add,all_inclusive,badge,bar_chart,chat,check_circle,dark_mode,event_available,event_repeat,format_list_numbered,groups,info,inventory_2,lock,mail,policy,restore,shop,shopping_bag,signal_wifi_off,wifi_off&display=block" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Trimzo","applicationCategory":"BusinessApplication","operatingSystem":"Android 8.0 ke atas","inLanguage":["id","en"],"url":"https://koalakuapps.github.io/trimzo/","image":"https://koalakuapps.github.io/trimzo/img/og-image.jpg","description":"Antrean dan booking, kapster di tiap layanan, nota lewat WhatsApp, serta komisi, kasbon, dan bagi hasil kapster. Sekali bayar, tanpa biaya bulanan.","offers":{"@type":"Offer","price":"79000","priceCurrency":"IDR","url":"https://shopee.co.id/product/540867797/51572275037/"},"publisher":{"@type":"Organization","name":"Koalaku Apps","url":"https://koalakuapps.github.io/","email":"koalakuapps@gmail.com","telephone":"+62-812-4985-7268","sameAs":["https://shopee.co.id/shop/540867797"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Koalaku Apps","item":"https://koalakuapps.github.io/"},{"@type":"ListItem","position":2,"name":"Trimzo","item":"https://koalakuapps.github.io/trimzo/"}]}]}
 </script>
@@ -154,6 +154,13 @@ p{margin:0}
 .steps span{color:var(--muted)}
 .note{margin-top:var(--gap);padding:16px 18px;border-radius:var(--r-md);background:var(--soft);color:var(--muted);font-size:var(--fs-s)}
 .note b{color:var(--ink)}
+[hidden]{display:none!important}
+/* Tombol Google Play: hitam seperti lencana toko aplikasi, sama di terang & gelap */
+.btn.play{background:#0F1A1D;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.btn.play:hover{background:#000}
+.playbox{margin-top:var(--gap);padding:18px 20px;border-radius:var(--r-md);background:var(--soft)}
+.playbox p{margin:0 0 14px;color:var(--muted);font-size:var(--fs-s)}
+.playbox p b{color:var(--ink)}
 .ask{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;font-weight:600;color:var(--green);text-underline-offset:3px}
 .ask .ms{font-size:20px}
 .ask:hover{text-decoration-thickness:2px}
@@ -259,6 +266,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
     <p class="lead">Trimzo mencatat antrean dan booking, memilih kapster di tiap layanan, mengirim nota lewat WhatsApp, dan menghitung komisi, kasbon, serta bagi hasil kapster. Jalan tanpa internet di HP atau tablet Android.</p>
     <div class="cta">
       <a class="btn buy" data-beli href="#harga"><span class="ms" aria-hidden="true">shopping_bag</span>Beli Pro di Shopee — Rp 79.000</a>
+      <a class="btn play" data-play hidden href="#harga"><span class="ms" aria-hidden="true">shop</span>Google Play</a>
       <a class="btn ghost" href="#fitur">Lihat fitur</a>
     </div>
     <ul class="facts">
@@ -417,6 +425,10 @@ footer a:hover{color:var(--ink);text-decoration:underline}
         <li><div><b>Pasang dan pakai versi gratis</b><span>Langsung jalan, tanpa batas waktu.</span></div></li>
         <li><div><b>Kirim ID perangkat, terima kode akses Pro</b><span>Setelah aktif, berlaku seterusnya di perangkat itu.</span></div></li>
       </ol>
+      <div class="playbox" data-play-box hidden>
+        <p><b>Atau pasang dari Google Play.</b> Gratis dipasang, Pro Rp 79.000 dibeli di dalam aplikasi lewat Google Play. Kode akses dari Shopee hanya untuk aplikasi kiriman toko, tidak berlaku di versi Google Play.</p>
+        <a class="btn play" data-play href="#harga"><span class="ms" aria-hidden="true">shop</span>Pasang dari Google Play</a>
+      </div>
       <a class="ask" href="https://wa.me/6281249857268?text=Halo%20Koalaku%20Apps%2C%20saya%20mau%20tanya%20soal%20Trimzo." target="_blank" rel="noopener"><span class="ms" aria-hidden="true">chat</span>Ada pertanyaan? Tanya lewat WhatsApp</a>
     </div>
   </div>
@@ -513,6 +525,14 @@ footer a:hover{color:var(--ink);text-decoration:underline}
     for (const a of document.querySelectorAll("[data-beli]")) {
       a.href = LINK_SHOPEE; a.target = "_blank"; a.rel = "noopener";
     }
+  }
+  // Link Google Play Trimzo. Kosong = tombol & kotak Google Play tersembunyi.
+  const LINK_PLAY = "";
+  if (LINK_PLAY) {
+    for (const a of document.querySelectorAll("[data-play]")) {
+      a.href = LINK_PLAY; a.target = "_blank"; a.rel = "noopener"; a.hidden = false;
+    }
+    for (const el of document.querySelectorAll("[data-play-box]")) el.hidden = false;
   }
 }
 {
