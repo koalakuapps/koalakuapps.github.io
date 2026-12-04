@@ -40,7 +40,7 @@
    LAYOUT: rak pilihan di hero; lapak aplikasi berselang kiri-kanan; keunggulan bersama; cara beli; tanya jawab; tentang & kontak. */
 :root{color-scheme:light dark;
   --bg:light-dark(#ffffff,#0f1d1c);--soft:light-dark(#F2F9F5,#142725);--ink:light-dark(#17262B,#E7F1EE);
-  --muted:light-dark(#4F6368,#A8BDB8);--line:light-dark(#DCE9E3,#24403B);--green:light-dark(#0A9E6E,#3DD39C);
+  --muted:light-dark(#4F6368,#A8BDB8);--line:light-dark(#DCE9E3,#24403B);--green:light-dark(#087A55,#3DD39C);
   --card:light-dark(#ffffff,#18302d);--orange:#FF8A3D;--orange-ink:#3A1A04;
   --r-lg:24px;--r-md:14px;--fs-s:15.5px;--fs-item:17.5px;--gap:24px;--top:light-dark(rgba(255,255,255,.92),rgba(16,32,31,.94))}
 *{box-sizing:border-box;min-width:0}
@@ -63,8 +63,10 @@ p{margin:0}
   font-family:inherit;font-weight:700;font-size:17px;line-height:1;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
 .btn.buy{background:var(--orange);color:var(--orange-ink);box-shadow:0 10px 24px rgba(255,138,61,.3)}
 .btn.buy:hover{background:#ff7a22}
-.btn.line{color:var(--green);box-shadow:inset 0 0 0 1.5px var(--line)}
-.btn.line:hover{box-shadow:inset 0 0 0 1.5px var(--green)}
+.btn.line{color:var(--green);background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--green)}
+.btn.line:hover{background:var(--soft)}
+.btn:active{transform:translateY(1px)}
+.nav a[aria-current]{color:var(--ink);background:var(--soft)}
 
 /* kepala */
 .top{position:sticky;top:0;z-index:20;background:var(--top);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -112,8 +114,7 @@ p{margin:0}
 .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 .ask{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:10px;font-weight:600;color:var(--green);text-underline-offset:3px}
 .ask .ms{font-size:20px}
-.btn.wa{background:var(--green);color:var(--bg)}
-.btn.wa:hover{filter:brightness(1.08)}
+.ask:hover{text-decoration-thickness:2px}
 .soon{display:flex;gap:10px;align-items:flex-start;margin-top:24px;padding:16px 18px;border-radius:var(--r-md);background:var(--card);
   box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font-size:var(--fs-s)}
 .soon .ms{color:var(--green)}
@@ -219,11 +220,11 @@ footer a:hover{color:var(--ink);text-decoration:underline}
     </ul>
     <p class="shelf-q">Usaha Anda yang mana?</p>
     <ul class="shelf">
-      <li><a href="#pos"><img src="img/ikon-pos.webp" alt="" width="192" height="192"><b>Koalaku POS</b><span class="use">Warung makan, kedai kopi, kafe</span><span class="pr">Rp 79.000</span></a></li>
+      <li><a href="#pos"><img src="img/ikon-pos.webp" alt="" width="192" height="192"><b>Koalaku POS</b><span class="use">Warung makan, kedai kopi, kafe</span><span class="pr">Coba 7 hari, Rp 79.000</span></a></li>
       <li><a href="#lipatin"><img src="img/ikon-lipatin.webp" alt="" width="192" height="192"><b>Lipatin</b><span class="use">Laundry kiloan dan satuan</span><span class="pr">Gratis, Pro Rp 79.000</span></a></li>
       <li><a href="#kilapin"><img src="img/ikon-kilapin.webp" alt="" width="192" height="192"><b>Kilapin</b><span class="use">Cuci mobil dan motor</span><span class="pr">Gratis, Pro Rp 99.000</span></a></li>
       <li><a href="#trimzo"><img src="img/ikon-trimzo.webp" alt="" width="192" height="192"><b>Trimzo</b><span class="use">Barbershop dan pangkas rambut</span><span class="pr">Gratis, Pro Rp 79.000</span></a></li>
-      <li><a href="#kantongi"><img src="img/ikon-kantongi.webp" alt="" width="192" height="192"><b>Kantongi</b><span class="use">Keuangan pribadi</span><span class="pr">Segera di Google Play</span></a></li>
+      <li><a href="#kantongi"><img src="img/ikon-kantongi.webp" alt="" width="192" height="192"><b>Kantongi</b><span class="use">Keuangan pribadi, segera di Google Play</span><span class="pr">Gratis, Pro Rp 49.000</span></a></li>
     </ul>
   </div>
 </section>
@@ -430,7 +431,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 </footer>
 
 <div class="dock">
-  <a class="btn wa" href="https://wa.me/6281249857268?text=Halo%20Koalaku%20Apps%2C%20saya%20mau%20tanya." target="_blank" rel="noopener"><span class="ms" aria-hidden="true">chat</span>WhatsApp</a>
+  <a class="btn line" href="https://wa.me/6281249857268?text=Halo%20Koalaku%20Apps%2C%20saya%20mau%20tanya." target="_blank" rel="noopener"><span class="ms" aria-hidden="true">chat</span>WhatsApp</a>
   <a class="btn buy" data-beli="toko" href="#cara-beli"><span class="ms" aria-hidden="true">shopping_bag</span>Toko Shopee</a>
 </div>
 
@@ -449,6 +450,24 @@ footer a:hover{color:var(--ink);text-decoration:underline}
     const url = LINK[a.dataset.beli] || LINK.toko;
     if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
   }
+}
+{
+  // Tandai menu bagian yang sedang dilihat (aria-current).
+  const peta = {aplikasi:"aplikasi",pos:"aplikasi",lipatin:"aplikasi",kilapin:"aplikasi",trimzo:"aplikasi",kantongi:"aplikasi"};
+  const menu = [...document.querySelectorAll(".nav a")];
+  const bagian = [...document.querySelectorAll("main section[id]")];
+  let jadwal = 0;
+  const tandai = () => {
+    jadwal = 0;
+    let aktif = "";
+    for (const s of bagian) if (s.getBoundingClientRect().top <= 140) aktif = peta[s.id] || s.id;
+    for (const a of menu) {
+      if (a.getAttribute("href") === "#" + aktif) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    }
+  };
+  addEventListener("scroll", () => { if (!jadwal) jadwal = requestAnimationFrame(tandai); }, { passive: true });
+  tandai();
 }
 </script>
 </body>
