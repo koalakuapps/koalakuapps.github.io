@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://koalakuapps.github.io/koalaku-pos/sitemap.xml
+Sitemap: https://koalakuapps.github.io/sitemap.xml

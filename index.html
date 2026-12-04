@@ -3,13 +3,441 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Koalaku Apps</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://koalakuapps.github.io/koalaku-pos/">
-<meta http-equiv="refresh" content="0; url=koalaku-pos/">
-<style>body{font:17px/1.6 system-ui,sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;color:#17262B}a{color:#0A9E6E;font-weight:700}</style>
+<title>Aplikasi Kasir Android Offline untuk Usaha Kecil | Koalaku Apps</title>
+<meta name="description" content="Aplikasi kasir Android offline untuk warung makan, laundry, cuci mobil, dan barbershop, plus catatan keuangan pribadi. Sekali bayar, data tetap di perangkat Anda.">
+<link rel="canonical" href="https://koalakuapps.github.io/">
+<meta name="theme-color" content="#0A8F63">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Koalaku Apps">
+<meta property="og:url" content="https://koalakuapps.github.io/">
+<meta property="og:title" content="Koalaku Apps — Aplikasi Android untuk usaha kecil">
+<meta property="og:description" content="Kasir makan-minum, laundry, cuci mobil, barbershop, dan catatan keuangan. Offline, sekali bayar, data tetap di perangkat Anda.">
+<meta property="og:image" content="https://koalakuapps.github.io/img/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.png">
+<link rel="preload" as="image" href="img/ikon-pos.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&icon_names=add,all_inclusive,chat,check_circle,dark_mode,info,lock,mail,policy,print,restore,shopping_bag,tablet_android,wifi_off&display=block" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://koalakuapps.github.io/#org","name":"Koalaku Apps","url":"https://koalakuapps.github.io/","logo":"https://koalakuapps.github.io/img/ikon-koalaku.webp","email":"koalakuapps@gmail.com"},
+{"@type":"ItemList","name":"Aplikasi Koalaku Apps","itemListElement":[
+{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"Koalaku POS","url":"https://koalakuapps.github.io/koalaku-pos/","applicationCategory":"BusinessApplication","operatingSystem":"Android 8.0 ke atas","description":"Aplikasi kasir offline untuk usaha makanan dan minuman.","offers":{"@type":"Offer","price":"79000","priceCurrency":"IDR"},"publisher":{"@id":"https://koalakuapps.github.io/#org"}}},
+{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"Lipatin","url":"https://koalakuapps.github.io/#lipatin","applicationCategory":"BusinessApplication","operatingSystem":"Android 8.0 ke atas","description":"Aplikasi kasir laundry offline.","offers":{"@type":"Offer","price":"79000","priceCurrency":"IDR"},"publisher":{"@id":"https://koalakuapps.github.io/#org"}}},
+{"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","name":"Kilapin","url":"https://koalakuapps.github.io/#kilapin","applicationCategory":"BusinessApplication","operatingSystem":"Android 8.0 ke atas","description":"Aplikasi kasir cuci mobil dan motor offline.","offers":{"@type":"Offer","price":"99000","priceCurrency":"IDR"},"publisher":{"@id":"https://koalakuapps.github.io/#org"}}},
+{"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"Trimzo","url":"https://koalakuapps.github.io/#trimzo","applicationCategory":"BusinessApplication","operatingSystem":"Android 8.0 ke atas","description":"Aplikasi kasir barbershop offline.","offers":{"@type":"Offer","price":"79000","priceCurrency":"IDR"},"publisher":{"@id":"https://koalakuapps.github.io/#org"}}},
+{"@type":"ListItem","position":5,"item":{"@type":"SoftwareApplication","name":"Kantongi","url":"https://koalakuapps.github.io/#kantongi","applicationCategory":"FinanceApplication","operatingSystem":"Android 8.0 ke atas","description":"Catatan keuangan pribadi offline, tanpa iklan.","offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"publisher":{"@id":"https://koalakuapps.github.io/#org"}}}
+]}]}
+</script>
+<style>
+/* VOICE: ramah dan lugas; kalimat pendek, kata sehari-hari.
+   IDEA: etalase toko — di atas, pembeli memilih jenis usahanya dari rak 5 aplikasi; tiap aplikasi lalu punya "lapak" sendiri.
+   COLOUR and TYPE: hijau Koalaku #0A9E6E untuk ikon & tautan, putih/hijau pucat sebagai latar, oranye #FF8A3D hanya untuk tombol beli;
+   warna khas tiap aplikasi hanya muncul lewat logo & screenshot aslinya. Satu huruf: Plus Jakarta Sans.
+   LAYOUT: rak pilihan di hero; lapak aplikasi berselang kiri-kanan; keunggulan bersama; cara beli; tanya jawab; tentang & kontak. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1d1c);--soft:light-dark(#F2F9F5,#142725);--ink:light-dark(#17262B,#E7F1EE);
+  --muted:light-dark(#4F6368,#A8BDB8);--line:light-dark(#DCE9E3,#24403B);--green:light-dark(#0A9E6E,#3DD39C);
+  --card:light-dark(#ffffff,#18302d);--orange:#FF8A3D;--orange-ink:#3A1A04;
+  --r-lg:24px;--r-md:14px;--fs-s:15.5px;--fs-item:17.5px;--gap:24px;--top:light-dark(rgba(255,255,255,.92),rgba(16,32,31,.94))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;font-size:22px;
+  font-variation-settings:'FILL' 1,'wght' 500;display:inline-block;flex:none;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5.4vw,58px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
+h3{font-size:22px;font-weight:700;line-height:1.25}
+p{margin:0}
+.lead{font-size:clamp(17px,1.6vw,19px);max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;
+  font-family:inherit;font-weight:700;font-size:17px;line-height:1;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn.buy{background:var(--orange);color:var(--orange-ink);box-shadow:0 10px 24px rgba(255,138,61,.3)}
+.btn.buy:hover{background:#ff7a22}
+.btn.line{color:var(--green);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.line:hover{box-shadow:inset 0 0 0 1.5px var(--green)}
+
+/* kepala */
+.top{position:sticky;top:0;z-index:20;background:var(--top);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,18px);max-width:none}
+.home{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
+.home img{width:38px;height:38px;border-radius:10px}
+.nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:600;padding:10px 14px;border-radius:99px;color:var(--muted)}
+.nav a:hover{color:var(--ink);background:var(--soft)}
+.top .btn{min-height:44px;padding:0 20px;font-size:15.5px}
+
+/* hero + rak pilihan */
+.hero{background:var(--soft);text-align:center}
+.hero h1{max-width:18ch;margin:0 auto}
+.hero .lead{margin:20px auto 0;color:var(--muted)}
+.facts{display:flex;gap:10px 26px;justify-content:center;flex-wrap:wrap;margin:24px 0 0;padding:0;list-style:none;font-weight:600;font-size:var(--fs-s)}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts .ms{color:var(--green)}
+.shelf-q{margin:clamp(40px,5vw,60px) 0 18px;font-weight:700;font-size:var(--fs-item)}
+.shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;text-align:left}
+.shelf a{display:flex;flex-direction:column;gap:4px;height:100%;padding:20px 18px 22px;background:var(--card);border-radius:var(--r-lg);text-decoration:none;
+  box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .15s,transform .15s}
+.shelf a:hover{box-shadow:inset 0 0 0 2px var(--green);transform:translateY(-2px)}
+.shelf img{width:64px;height:64px;border-radius:16px;margin-bottom:12px}
+.shelf .use{color:var(--muted);font-size:var(--fs-s);line-height:1.35}
+.shelf b{font-size:19px;line-height:1.25}
+.shelf .pr{font-weight:600;color:var(--green);font-size:var(--fs-s);margin-top:auto;padding-top:8px}
+
+/* lapak aplikasi */
+.app .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.app.alt{background:var(--soft)}
+.app.alt .txt{order:2}
+.name{display:flex;align-items:center;gap:16px}
+.name img{width:64px;height:64px;border-radius:16px;flex:none}
+.name p{color:var(--muted);margin-top:6px;font-weight:600}
+.app .lead{margin-top:20px;color:var(--muted)}
+.app ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.app li{display:flex;gap:10px;align-items:flex-start}
+.app li .ms{color:var(--green);margin-top:2px}
+.deal{margin:24px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);border-top:1px solid var(--line)}
+.deal dt,.deal dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.deal dt{font-weight:700;padding-right:20px}
+.deal dd{color:var(--muted)}
+.deal dd b{color:var(--ink)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.soon{display:flex;gap:10px;align-items:flex-start;margin-top:24px;padding:16px 18px;border-radius:var(--r-md);background:var(--card);
+  box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font-size:var(--fs-s)}
+.soon .ms{color:var(--green)}
+.soon b{color:var(--ink)}
+.tab{position:relative;aspect-ratio:1600/1000;background:#0d1719;border-radius:clamp(16px,2.4vw,30px);padding:clamp(7px,1.1vw,13px);
+  box-shadow:0 30px 60px rgba(6,40,30,.18),0 8px 20px rgba(0,0,0,.1)}
+.tab img{width:100%;height:100%;object-fit:cover;object-position:left top;border-radius:clamp(9px,1.4vw,17px)}
+.phone{width:min(300px,72%);margin:0 auto;aspect-ratio:640/1422;background:#0d1719;border-radius:38px;padding:10px;
+  box-shadow:0 30px 60px rgba(6,40,30,.18),0 8px 20px rgba(0,0,0,.1)}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:29px}
+
+/* keunggulan bersama */
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:var(--gap) 32px;margin-top:clamp(32px,4vw,48px)}
+.more div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.tile{width:44px;height:44px;border-radius:var(--r-md);display:grid;place-items:center;color:var(--green);font-size:24px;background:var(--soft)}
+.more b{display:block;font-size:var(--fs-item)}
+.more span:not(.ms){color:var(--muted);font-size:var(--fs-s)}
+.sub{color:var(--muted);margin-top:14px}
+
+/* cara beli */
+.buy-how{background:var(--soft)}
+.buy-how .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:var(--gap)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--green);color:var(--bg);font-weight:800;display:grid;place-items:center;font-size:18px}
+.steps b{display:block;font-size:var(--fs-item)}
+.steps span{color:var(--muted)}
+.buy-how .acts{margin-top:28px}
+
+/* tanya jawab */
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;font-weight:700;font-size:var(--fs-item);min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .ms{color:var(--green);transition:transform .2s}
+details[open] summary .ms{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:var(--muted);max-width:66ch}
+.faq{border-top:1px solid var(--line);margin-top:var(--gap)}
+
+/* tentang */
+.about{background:var(--soft)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,64px);align-items:start}
+.about .lead{margin-top:16px;color:var(--muted)}
+.about p.lead + p.lead{margin-top:12px}
+.contact{background:var(--card);border-radius:var(--r-lg);padding:clamp(22px,3vw,32px);display:grid;gap:18px;box-shadow:inset 0 0 0 1px var(--line)}
+.contact > p{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.contact b{display:block}
+.contact a{font-weight:600;color:var(--green);text-underline-offset:3px;display:inline-flex;min-height:44px;align-items:center}
+.links{display:flex;flex-wrap:wrap;gap:0 16px}
+
+footer{padding:32px max(5vw,18px) 96px;color:var(--muted);font-size:var(--fs-s)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a{text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+footer a:hover{color:var(--ink);text-decoration:underline}
+
+.dock{display:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shelf a{transition:none}.shelf a:hover{transform:none}}
+@media (max-width:1040px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){
+  html{scroll-padding-top:124px}
+  .top .wrap{flex-wrap:wrap;row-gap:0;padding-bottom:0}
+  .top .btn{margin-left:auto}
+  .nav{order:3;width:calc(100% + 12px);margin:0 -6px;flex-wrap:nowrap;justify-content:space-between;overflow-x:auto;scrollbar-width:none;gap:0}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:none;padding:12px 6px;min-height:44px;font-size:15px}
+  .shelf{grid-template-columns:minmax(0,1fr);gap:10px}
+  .shelf a{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:14px;row-gap:0;align-items:center;padding:14px 16px}
+  .shelf img{width:56px;height:56px;margin:0;grid-row:span 3;border-radius:14px}
+  .shelf .pr{margin-top:2px;padding-top:0}
+  .app .wrap,.buy-how .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}
+  .app.alt .txt{order:0}
+  .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:12px;align-items:center;justify-content:space-between;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--top);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .dock b{font-size:18px;white-space:nowrap}.dock small{display:block;color:var(--muted);font-size:14px}
+  .dock .btn{min-height:46px;padding:0 20px}
+}
+@media (max-width:420px){.top .btn span.t{display:none}.nav a.opt{display:none}.facts{flex-direction:column;align-items:center;gap:8px}.acts .btn{width:100%}}
+</style>
 </head>
 <body>
-<p>Membuka <a href="koalaku-pos/">Koalaku POS</a>…</p>
+
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="#atas"><img src="img/ikon-koalaku.webp" alt="" width="192" height="192">Koalaku Apps</a>
+    <nav class="nav" aria-label="Bagian halaman">
+      <a href="#aplikasi">Aplikasi</a><a class="opt" href="#keunggulan">Keunggulan</a><a href="#cara-beli">Cara beli</a><a href="#tanya">Tanya jawab</a><a href="#tentang">Kontak</a>
+    </nav>
+    <a class="btn buy" data-beli="toko" href="#cara-beli" aria-label="Toko Shopee"><span class="ms" aria-hidden="true">shopping_bag</span><span class="t">Toko Shopee</span></a>
+  </div>
+</header>
+
+<main id="atas">
+<section class="band hero" id="aplikasi">
+  <div class="wrap">
+    <h1>Aplikasi Android untuk usaha kecil</h1>
+    <p class="lead">Kasir untuk warung makan, laundry, cuci mobil, dan barbershop, plus catatan keuangan pribadi. Semuanya jalan tanpa internet, dibayar sekali, dan datanya tetap di perangkat Anda.</p>
+    <ul class="facts">
+      <li><span class="ms" aria-hidden="true">wifi_off</span>Jalan tanpa internet</li>
+      <li><span class="ms" aria-hidden="true">all_inclusive</span>Sekali bayar, tanpa biaya bulanan</li>
+      <li><span class="ms" aria-hidden="true">lock</span>Data di perangkat Anda</li>
+    </ul>
+    <p class="shelf-q">Usaha Anda yang mana?</p>
+    <ul class="shelf">
+      <li><a href="#pos"><img src="img/ikon-pos.webp" alt="" width="192" height="192"><b>Koalaku POS</b><span class="use">Warung makan, kedai kopi, kafe</span><span class="pr">Rp 79.000</span></a></li>
+      <li><a href="#lipatin"><img src="img/ikon-lipatin.webp" alt="" width="192" height="192"><b>Lipatin</b><span class="use">Laundry kiloan dan satuan</span><span class="pr">Gratis, Pro Rp 79.000</span></a></li>
+      <li><a href="#kilapin"><img src="img/ikon-kilapin.webp" alt="" width="192" height="192"><b>Kilapin</b><span class="use">Cuci mobil dan motor</span><span class="pr">Gratis, Pro Rp 99.000</span></a></li>
+      <li><a href="#trimzo"><img src="img/ikon-trimzo.webp" alt="" width="192" height="192"><b>Trimzo</b><span class="use">Barbershop dan pangkas rambut</span><span class="pr">Gratis, Pro Rp 79.000</span></a></li>
+      <li><a href="#kantongi"><img src="img/ikon-kantongi.webp" alt="" width="192" height="192"><b>Kantongi</b><span class="use">Keuangan pribadi</span><span class="pr">Segera di Google Play</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band app" id="pos">
+  <div class="wrap">
+    <div class="txt">
+      <div class="name"><img src="img/ikon-pos.webp" alt="" width="192" height="192" loading="lazy"><div><h2>Koalaku POS</h2><p>Kasir usaha makan dan minum</p></div></div>
+      <p class="lead">Catat pesanan, cetak struk, potong stok bahan, dan lihat laba bersih. Cocok untuk warung makan, kedai kopi, kafe, dan booth minuman.</p>
+      <ul>
+        <li><span class="ms" aria-hidden="true">check_circle</span>Makan di tempat, bawa pulang, pesanan meja, dan split bill</li>
+        <li><span class="ms" aria-hidden="true">check_circle</span>Struk ke printer Bluetooth atau WhatsApp, tiket untuk dapur</li>
+        <li><span class="ms" aria-hidden="true">check_circle</span>Stok bahan berkurang sendiri dari resep menu</li>
+        <li><span class="ms" aria-hidden="true">check_circle</span>Laporan laba bersih, shift kasir, dan ekspor Excel</li>
+      </ul>
+      <dl class="deal">
+        <dt>Coba</dt><dd>Semua fitur terbuka 7 hari pertama</dd>
+        <dt>Harga</dt><dd><b>Rp 79.000</b> sekali bayar, untuk 1 perangkat</dd>
+      </dl>
+      <div class="acts">
+        <a class="btn buy" data-beli="pos" href="#cara-beli"><span class="ms" aria-hidden="true">shopping_bag</span>Beli di Shopee</a>
+        <a class="btn line" href="koalaku-pos/">Lihat semua fitur</a>
+      </div>
+    </div>
+    <div class="tab"><img src="img/layar-pos.webp" alt="Layar Kasir Koalaku POS di tablet: daftar menu di kiri, pesanan dan total di kanan" width="1400" height="875" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band app alt" id="lipatin">
+  <div class="wrap">
+    <div class="txt">
+      <div class="name"><img src="img/ikon-lipatin.webp" alt="" width="192" height="192" loading="lazy"><div><h2>Lipatin</h2><p>Kasir laundry kiloan dan satuan</p></div></div>
+      <p class="lead">Terima cucian, kirim nota lewat WhatsApp, cetak label kantong ber-QR, dan lihat untung harian. Cucian rapi, usaha tertata.</p>
+      <ul>
+        <li><span class="ms" aria-hidden="true">check_circle</span>Status cucian jelas, pelanggan dikabari lewat WhatsApp saat siap</li>
+        <li><span class="ms" aria-hidden="true">check_circle</span>Label kantong dengan nomor nota besar dan QR, cucian tidak tertukar</li>
+        <li><span class="ms" aria-hidden="true">check_circle</span>Bayar saat ambil, lunas, atau DP lewat tunai, QRIS, atau transfer</li>
+        <li><span class="ms" aria-hidden="true">check_circle</span>Pro: laporan untung, deposit dan member, antar-jemput</li>
+      </ul>
+      <dl class="deal">
+        <dt>Gratis</dt><dd>10 nota per hari dan 30 cetak label per bulan, tanpa batas waktu</dd>
+        <dt>Pro</dt><dd><b>Rp 79.000</b> sekali bayar, untuk 1 perangkat, semua fitur tanpa batas</dd>
+      </dl>
+      <div class="acts">
+        <a class="btn buy" data-beli="lipatin" href="#cara-beli"><span class="ms" aria-hidden="true">shopping_bag</span>Beli Pro di Shopee</a>
+      </div>
+    </div>
+    <div class="tab"><img src="img/layar-lipatin.webp" alt="Beranda Lipatin di tablet: daftar cucian per status dan ringkasan hari ini" width="1400" height="875" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band app" id="kilapin">
+  <div class="wrap">
+    <div class="txt">
+      <div class="name"><img src="img/ikon-kilapin.webp" alt="" width="192" height="192" loading="lazy"><div><h2>Kilapin</h2><p>Kasir cuci mobil dan motor</p></div></div>
+      <p class="lead">Catat kendaraan masuk dari nomor polisi, pantau antrean, kabari pelanggan lewat WhatsApp, dan hitung komisi petugas cuci.</p>
+      <ul>
+        <li><span class="ms" aria-hidden="true">check_circle</span>Antrean per nopol dengan status Antre, Dicuci, Siap, Selesai</li>
+        <li><span class="ms" aria-hidden="true">check_circle</span>Harga per ukuran kendaraan, karcis antrean dengan QR</li>
+        <li><span class="ms" aria-hidden="true">check_circle</span>Absen, komisi, kasbon, dan bagi hasil petugas, gratis</li>
+        <li><span class="ms" aria-hidden="true">check_circle</span>Pro: laporan untung dan per petugas, stok bahan, kartu cuci</li>
+      </ul>
+      <dl class="deal">
+        <dt>Gratis</dt><dd>15 kendaraan per hari dan 30 cetak per bulan, tanpa batas waktu</dd>
+        <dt>Pro</dt><dd><b>Rp 99.000</b> sekali bayar, untuk 1 perangkat, semua fitur tanpa batas</dd>
+      </dl>
+      <div class="acts">
+        <a class="btn buy" data-beli="kilapin" href="#cara-beli"><span class="ms" aria-hidden="true">shopping_bag</span>Beli Pro di Shopee</a>
+      </div>
+    </div>
+    <div class="tab"><img src="img/layar-kilapin.webp" alt="Beranda Kilapin di tablet: antrean kendaraan per status dan ringkasan hari ini" width="1400" height="875" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band app alt" id="trimzo">
+  <div class="wrap">
+    <div class="txt">
+      <div class="name"><img src="img/ikon-trimzo.webp" alt="" width="192" height="192" loading="lazy"><div><h2>Trimzo</h2><p>Kasir barbershop dan pangkas rambut</p></div></div>
+      <p class="lead">Catat antrean dan booking, pilih kapster untuk tiap layanan, lalu hitung komisi, kasbon, dan bagi hasil kapster.</p>
+      <ul>
+        <li><span class="ms" aria-hidden="true">check_circle</span>Satu nota untuk beberapa kepala, kapster boleh beda tiap baris</li>
+        <li><span class="ms" aria-hidden="true">check_circle</span>Booking jadwal dan pengingat lewat WhatsApp</li>
+        <li><span class="ms" aria-hidden="true">check_circle</span>Pengingat potong lagi untuk pelanggan yang lama tidak datang</li>
+        <li><span class="ms" aria-hidden="true">check_circle</span>Pro: laporan untung dan per kapster, stok produk, kartu stempel</li>
+      </ul>
+      <dl class="deal">
+        <dt>Gratis</dt><dd>5 kepala per hari dan 30 cetak per bulan, tanpa batas waktu</dd>
+        <dt>Pro</dt><dd><b>Rp 79.000</b> sekali bayar, untuk 1 perangkat, semua fitur tanpa batas</dd>
+      </dl>
+      <div class="acts">
+        <a class="btn buy" data-beli="trimzo" href="#cara-beli"><span class="ms" aria-hidden="true">shopping_bag</span>Beli Pro di Shopee</a>
+      </div>
+    </div>
+    <div class="tab"><img src="img/layar-trimzo.webp" alt="Beranda Trimzo di tablet: antrean pelanggan per kapster dan ringkasan hari ini" width="1400" height="875" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band app" id="kantongi">
+  <div class="wrap">
+    <div class="txt">
+      <div class="name"><img src="img/ikon-kantongi.webp" alt="" width="192" height="192" loading="lazy"><div><h2>Kantongi</h2><p>Catatan keuangan pribadi</p></div></div>
+      <p class="lead">Tahu ke mana uang pergi, jaga anggaran tetap aman, dan tidak lupa lagi jatuh tempo tagihan. Tanpa akun, tanpa internet, tanpa iklan.</p>
+      <ul>
+        <li><span class="ms" aria-hidden="true">check_circle</span>Catat pengeluaran kilat dengan nominal cepat dan template</li>
+        <li><span class="ms" aria-hidden="true">check_circle</span>Kantong anggaran per bulan dengan sisa yang aman dibelanjakan</li>
+        <li><span class="ms" aria-hidden="true">check_circle</span>Radar tagihan: cicilan, langganan, utang, dan piutang</li>
+        <li><span class="ms" aria-hidden="true">check_circle</span>Dana darurat, tabungan, dan kekayaan bersih</li>
+      </ul>
+      <dl class="deal">
+        <dt>Gratis</dt><dd>Catatan harian, anggaran, dan pengingat, tanpa batas waktu</dd>
+        <dt>Pro</dt><dd><b>Rp 49.000</b> sekali beli di dalam aplikasi</dd>
+      </dl>
+      <p class="soon"><span class="ms" aria-hidden="true">info</span><span><b>Segera di Google Play.</b> Kantongi hanya tersedia di Google Play. Tautannya akan ditambahkan di halaman ini.</span></p>
+    </div>
+    <div class="phone"><img src="img/layar-kantongi.webp" alt="Beranda Kantongi di HP: saldo, pengeluaran bulan ini, dan kantong anggaran" width="640" height="1422" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band" id="keunggulan">
+  <div class="wrap">
+    <h2>Sama di semua aplikasi</h2>
+    <p class="sub lead">Satu cara kerja untuk kelima aplikasi, jadi Anda tahu apa yang Anda beli.</p>
+    <div class="more">
+      <div><span class="ms tile" aria-hidden="true">wifi_off</span><span><b>Jalan tanpa internet</b><span>Semua fitur jalan offline. Internet hanya untuk kirim WhatsApp atau simpan ke Google Drive.</span></span></div>
+      <div><span class="ms tile" aria-hidden="true">all_inclusive</span><span><b>Sekali bayar</b><span>Tanpa langganan dan tanpa biaya bulanan.</span></span></div>
+      <div><span class="ms tile" aria-hidden="true">lock</span><span><b>Data di perangkat Anda</b><span>Tanpa server. Kami tidak menerima atau menyimpan data Anda.</span></span></div>
+      <div><span class="ms tile" aria-hidden="true">print</span><span><b>Printer Bluetooth</b><span>Aplikasi kasir mendukung printer thermal 58 mm dan 80 mm (ESC/POS).</span></span></div>
+      <div><span class="ms tile" aria-hidden="true">restore</span><span><b>Backup dan pulihkan</b><span>Simpan cadangan ke file dan pulihkan di perangkat baru. Backup otomatis harian di Koalaku POS dan versi Pro.</span></span></div>
+      <div><span class="ms tile" aria-hidden="true">tablet_android</span><span><b>HP dan tablet</b><span>Android 8.0 ke atas, RAM minimal 2 GB.</span></span></div>
+      <div><span class="ms tile" aria-hidden="true">dark_mode</span><span><b>Mode gelap, Indonesia dan English</b><span>Pilih tampilan dan bahasa sesuai selera.</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band buy-how" id="cara-beli">
+  <div class="wrap">
+    <div>
+      <h2>Cara beli</h2>
+      <p class="sub">Koalaku POS, Lipatin, Kilapin, dan Trimzo dijual di toko Shopee kami. Kantongi hanya di Google Play.</p>
+      <div class="acts"><a class="btn buy" data-beli="toko" href="#tentang"><span class="ms" aria-hidden="true">shopping_bag</span>Kunjungi toko Shopee</a></div>
+    </div>
+    <ol class="steps">
+      <li><div><b>Pesan aplikasinya di Shopee</b><span>Cek dulu syarat HP: Android 8.0 ke atas, RAM minimal 2 GB.</span></div></li>
+      <li><div><b>Terima file aplikasi dan panduan</b><span>Dikirim lewat chat toko.</span></div></li>
+      <li><div><b>Pasang dan coba dulu</b><span>Koalaku POS: semua fitur 7 hari. Lipatin, Kilapin, Trimzo: versi gratis tanpa batas waktu.</span></div></li>
+      <li><div><b>Kirim ID perangkat, terima kode</b><span>Kode berlaku seterusnya di perangkat itu.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="tanya">
+  <div class="wrap" style="max-width:860px">
+    <h2>Tanya jawab</h2>
+    <div class="faq">
+      <details><summary>Apakah butuh internet?<span class="ms" aria-hidden="true">add</span></summary><p>Tidak. Semua fitur jalan tanpa internet. Internet hanya dipakai bila Anda mengirim nota lewat WhatsApp atau menyimpan cadangan ke Google Drive.</p></details>
+      <details><summary>Satu kode untuk berapa perangkat?<span class="ms" aria-hidden="true">add</span></summary><p>Satu kode untuk satu perangkat. Bila usaha Anda memakai dua tablet, dibutuhkan dua kode.</p></details>
+      <details><summary>Bisa sinkron dengan HP lain?<span class="ms" aria-hidden="true">add</span></summary><p>Tidak. Aplikasi berjalan tanpa server, jadi data tidak tersinkron antar perangkat. Inilah yang membuatnya tanpa biaya bulanan.</p></details>
+      <details><summary>Kalau ganti HP bagaimana?<span class="ms" aria-hidden="true">add</span></summary><p>Data bisa dipindah lewat backup dan pulihkan. Kode berlaku untuk satu perangkat, jadi perangkat baru memerlukan pembelian baru.</p></details>
+      <details><summary>Printer apa yang didukung?<span class="ms" aria-hidden="true">add</span></summary><p>Printer thermal Bluetooth 58 mm atau 80 mm dengan perintah standar ESC/POS. Printer tidak termasuk dalam pembelian. Untuk tipe printer yang jarang dipakai, tanyakan kami dulu.</p></details>
+      <details><summary>Bagaimana cara memperbarui aplikasi?<span class="ms" aria-hidden="true">add</span></summary><p>Pasang file versi baru dari kami di atas aplikasi lama, tanpa menghapusnya. Data dan kode tetap ada.</p></details>
+      <details><summary>Kalau aplikasi terhapus, data hilang?<span class="ms" aria-hidden="true">add</span></summary><p>Data ikut terhapus bila tidak ada cadangan. Simpan cadangan secara berkala ke file atau Google Drive. Koalaku POS dan versi Pro juga membuat backup otomatis harian.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="tentang">
+  <div class="wrap">
+    <div>
+      <h2>Tentang Koalaku Apps</h2>
+      <p class="lead">Koalaku Apps membuat aplikasi Android untuk usaha kecil di Indonesia. Setiap aplikasi dibuat untuk satu jenis usaha, dengan istilah dan alur kerja yang dipakai sehari-hari di usaha itu.</p>
+      <p class="lead">Semua aplikasi berjalan tanpa internet, dibayar sekali, dan datanya tetap di perangkat pemiliknya.</p>
+    </div>
+    <div class="contact">
+      <h3>Kontak resmi</h3>
+      <p><span class="ms tile" aria-hidden="true">mail</span><span><b>Email</b><a href="mailto:koalakuapps@gmail.com">koalakuapps@gmail.com</a></span></p>
+      <p><span class="ms tile" aria-hidden="true">chat</span><span><b>Chat toko</b>Lewat fitur chat di toko Shopee kami.</span></p>
+      <p><span class="ms tile" aria-hidden="true">policy</span><span><b>Kebijakan privasi</b><span class="links">
+        <a href="https://sites.google.com/view/koalakuapps/koalaku-pos">Koalaku POS</a>
+        <a href="https://sites.google.com/view/koalakuapps/lipatin">Lipatin</a>
+        <a href="https://sites.google.com/view/koalakuapps/kilapin">Kilapin</a>
+        <a href="https://sites.google.com/view/koalakuapps/trimzo">Trimzo</a>
+        <a href="https://sites.google.com/view/koalakuapps/kantongi">Kantongi</a></span></span></p>
+      <p><span class="ms tile" aria-hidden="true">info</span><span><b>Syarat dan ketentuan</b><a href="syarat.html">Baca syarat pembelian</a></span></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Koalaku Apps</span>
+    <nav aria-label="Tautan bawah">
+      <a href="koalaku-pos/">Koalaku POS</a>
+      <a href="syarat.html">Syarat dan ketentuan</a>
+      <a href="mailto:koalakuapps@gmail.com">koalakuapps@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="dock">
+  <div><b>Sekali bayar</b><small>Tanpa biaya bulanan</small></div>
+  <a class="btn buy" data-beli="toko" href="#cara-beli"><span class="ms" aria-hidden="true">shopping_bag</span>Toko Shopee</a>
+</div>
+
+<script>
+{
+  // GANTI: isi link Shopee. Link produk kosong = pakai link toko. Semua kosong = tombol menuju "Cara beli".
+  const LINK = {
+    toko: "",
+    pos: "",
+    lipatin: "",
+    kilapin: "",
+    trimzo: ""
+  };
+
+  for (const a of document.querySelectorAll("[data-beli]")) {
+    const url = LINK[a.dataset.beli] || LINK.toko;
+    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+  }
+}
+</script>
 </body>
 </html>
